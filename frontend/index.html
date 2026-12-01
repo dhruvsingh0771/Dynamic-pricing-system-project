@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PricePulse | Dynamic Pricing Engine</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <h2>PricePulse</h2>
+            </div>
+
+            <nav>
+                <a href="#" class="active">▦ Dashboard</a>
+                <a href="#">◈ Products</a>
+                <a href="#">⌁ Forecasting</a>
+                <a href="#">◉ Analytics</a>
+                <a href="#">⚙ Settings</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>Real-Time Dynamic Pricing</p>
+                <small>Version 1.0</small>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Topbar -->
+            <header class="topbar">
+                <div>
+                    <h1>Pricing Dashboard</h1>
+                    <p>Monitor demand and optimize product prices.</p>
+                </div>
+
+                <div class="status">
+                    <span class="status-dot"></span>
+                    System Online
+                </div>
+            </header>
+
+            <!-- Metrics -->
+            <section class="metrics">
+
+                <div class="metric-card">
+                    <p>Total Products</p>
+                    <h2 id="totalProducts">--</h2>
+                    <span>Products in database</span>
+                </div>
+
+                <div class="metric-card">
+                    <p>Current Revenue</p>
+                    <h2 id="currentRevenue">₹--</h2>
+                    <span>Estimated revenue</span>
+                </div>
+
+                <div class="metric-card">
+                    <p>Recommended Revenue</p>
+                    <h2 id="recommendedRevenue">₹--</h2>
+                    <span>Revenue after optimization</span>
+                </div>
+
+                <div class="metric-card">
+                    <p>Revenue Improvement</p>
+                    <h2 id="revenueImprovement">--%</h2>
+                    <span>Optimization impact</span>
+                </div>
+
+            </section>
+
+            <!-- Pricing Section -->
+            <section class="content-grid">
+
+                <!-- Pricing Recommendation Panel -->
+                <div class="panel pricing-panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h2>Dynamic Price Recommendation</h2>
+                            <p>Analyze a product's optimal price.</p>
+                        </div>
+                    </div>
+
+                    <form id="pricingForm">
+
+                        <label for="productId">Product ID</label>
+                        <input
+                            type="number"
+                            id="productId"
+                            placeholder="Enter product ID"
+                            value="1004793"
+                            required
+                        >
+
+                        <label for="views">Product Views</label>
+                        <input
+                            type="number"
+                            id="views"
+                            placeholder="Enter product views"
+                            value="100"
+                            min="0"
+                            required
+                        >
+
+                        <label for="currentPrice">Current Price (₹)</label>
+                        <input
+                            type="number"
+                            id="currentPrice"
+                            placeholder="Enter current price"
+                            step="0.01"
+                            min="0.01"
+                            required
+                        >
+
+                        <button type="button" id="analyzeButton">
+                            Analyze & Optimize Price
+                        </button>
+
+                    </form>
+
+                    <!-- Pricing Result -->
+                    <div id="resultBox" class="result-box hidden">
+
+                        <h3>Pricing Recommendation</h3>
+
+                        <div class="result-price">
+                            <span>Recommended Price</span>
+                            <h2 id="recommendedPrice">₹--</h2>
+                        </div>
+
+                        <div class="result-details">
+
+                            <p>
+                                Predicted Demand:
+                                <strong id="predictedDemand">--</strong>
+                            </p>
+
+                            <p>
+                                Expected Revenue:
+                                <strong id="expectedRevenue">₹--</strong>
+                            </p>
+
+                            <p>
+                                Pricing Status:
+                                <strong id="pricingStatus">--</strong>
+                            </p>
+
+                        </div>
+
+                        <!-- Pricing Insights -->
+                        <div class="pricing-insights">
+
+                            <div class="insights-heading">
+                                <span>✦</span>
+                                <h4>Pricing Insights</h4>
+                            </div>
+
+                            <p id="pricingInsightText">
+                                Insights will appear after analysis.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Error Message -->
+                    <div id="errorMessage" class="error-message hidden"></div>
+
+                </div>
+
+                <!-- Revenue Analysis Chart -->
+                <div class="panel chart-panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h2>Revenue Analysis</h2>
+                            <p>Current vs recommended revenue</p>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Demand Forecasting Section -->
+            <section class="forecast-section">
+
+                <div class="panel forecast-panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h2>Demand Forecasting</h2>
+                            <p>Predicted hourly product demand</p>
+                        </div>
+
+                        <span class="chart-badge">✦ AI Forecast</span>
+                    </div>
+
+                    <div class="chart-container forecast-chart-container">
+                        <canvas id="demandChart"></canvas>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Footer -->
+            <footer>
+                <p>
+                    PricePulse | Real-Time Dynamic Pricing & Demand Forecasting Engine
+                </p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js?v=2"></script>
+
+</body>
+</html>
